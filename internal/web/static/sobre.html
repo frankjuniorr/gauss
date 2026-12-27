@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAUSS — Sobre</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#121515}
+a{color:#E9B98C}a:hover{color:#EAE1CF}
+.g-paper{background-color:#121515;background-image:linear-gradient(rgba(185,167,125,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(185,167,125,.045) 1px,transparent 1px);background-size:24px 24px}
+.g-nav{transition:background .15s}
+.g-nav:hover{background:#262B2A}
+.g-nav:focus-visible{outline:2px solid #C98552;outline-offset:2px}
+
+/* ===== responsivo: tablet ≤1024px, celular ≤600px ===== */
+@media (max-width:1024px){
+.g-wrap{padding-left:28px!important;padding-right:28px!important}
+.g-h1{font-size:60px!important}
+}
+@media (max-width:600px){
+.g-wrap{padding-left:16px!important;padding-right:16px!important;padding-bottom:40px!important}
+.g-head{padding:18px 0 18px!important;gap:14px!important}
+.g-brand svg{width:40px!important;height:40px!important}
+.g-brand-name{font-size:24px!important}
+.g-brand-sub{font-size:9px!important;letter-spacing:0.04em!important}
+.g-navbar{width:100%!important;box-sizing:border-box!important;flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:space-between!important;scrollbar-width:none}
+.g-navbar::-webkit-scrollbar{display:none}
+.g-navbar a{padding:0 12px!important;font-size:13px!important;flex:1 0 auto!important;justify-content:center!important}
+.g-hero{padding:28px 0 22px!important}
+.g-h1{font-size:44px!important}
+.g-lede{font-size:15px!important}
+.g-card{padding:20px 18px!important;border-radius:20px!important}
+}
+
+@media (max-width:1024px){
+.g-about-hero{padding:48px 0 40px!important}
+.g-about-logo{width:240px!important;height:240px!important}
+.g-about-name{font-size:100px!important}
+}
+@media (max-width:600px){
+.g-about-hero{padding:32px 0 28px!important}
+.g-about-logo{width:180px!important;height:180px!important}
+.g-about-name{font-size:58px!important;margin-top:24px!important}
+.g-acro{font-size:12px!important;letter-spacing:0.06em!important;line-height:1.7!important}
+.g-about-bio{font-size:21px!important;margin-top:28px!important}
+.g-about-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+.g-about-grid article{padding:22px 20px!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="screen">
+<div class="g-paper" style="min-height: 100vh; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #EAE1CF">
+<div class="g-wrap" style="max-width: 1320px; margin: 0 auto; padding: 0 40px 64px; box-sizing: border-box">
+
+<header class="g-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0 32px; border-bottom: 1px solid #3F4540">
+<a class="g-brand" href="/" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #EAE1CF">
+<svg width="52" height="52" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#292D2D"></circle><circle cx="100" cy="100" r="91" fill="none" stroke="#B9A77D" stroke-width="2"></circle><circle cx="100" cy="100" r="82" fill="none" stroke="#B9A77D" stroke-width="8" stroke-dasharray="1.2 7.387"></circle><path d="M141.01 58.99 A58 58 0 1 0 158 100 L110 100" fill="none" stroke="#D8C9A0" stroke-width="13"></path><circle cx="153.6" cy="77.8" r="7.5" fill="#C98552"></circle><circle cx="100" cy="100" r="10" fill="#C98552"></circle><circle cx="100" cy="100" r="3.5" fill="#292D2D"></circle></svg>
+<span style="display: flex; flex-direction: column; gap: 3px">
+<span class="g-brand-name" style="font-family: Fraunces, serif; font-size: 30px; line-height: 1; font-weight: 600; letter-spacing: 0.2em">GAUSS</span>
+<span class="g-brand-sub" style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA89F">GUIA ANUAL UNIFICADO DE SOLENIDADES E SUSPENSÕES</span>
+</span>
+</a>
+<nav class="g-navbar" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border: 1px solid #3F4540; border-radius: 999px; background: #1C2020">
+<a class="g-nav" href="/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Painel</a>
+<a class="g-nav" href="/lua" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Lua</a>
+<a class="g-nav" href="/cadastros" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Cadastros</a>
+<a class="g-nav" href="/ajustes" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Ajustes</a>
+<a href="/sobre" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #C98552; color: #1A1C1C; text-decoration: none; font-size: 14px; font-weight: 500">Sobre</a>
+</nav>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #9AA89F">VERSÃO {{version}} · MMXXVI</div>
+</header>
+
+<section class="g-about-hero" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 72px 0 56px">
+<svg class="g-about-logo" width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Logomarca do GAUSS">
+<circle cx="150" cy="150" r="148" fill="none" stroke="#3A3B33" stroke-width="1"></circle>
+<circle cx="150" cy="150" r="140" fill="none" stroke="#6E6650" stroke-width="6" stroke-dasharray="0.8 6.53"></circle>
+<circle cx="150" cy="150" r="128" fill="#1A1D1D" stroke="#B9A77D" stroke-width="1.5"></circle>
+<circle cx="150" cy="150" r="118" fill="none" stroke="#B9A77D" stroke-width="10" stroke-dasharray="1.6 10.75"></circle>
+<circle cx="150" cy="150" r="104" fill="none" stroke="#3A3B33" stroke-width="1" stroke-dasharray="2 4"></circle>
+<path d="M211.52 88.48 A87 87 0 1 0 237 150 L165 150" fill="none" stroke="#D8C9A0" stroke-width="19"></path>
+<circle cx="150" cy="150" r="44" fill="none" stroke="#4F5C55" stroke-width="1"></circle>
+<circle cx="230.4" cy="116.7" r="11" fill="#C98552"></circle>
+<circle cx="230.4" cy="116.7" r="18" fill="none" stroke="#C98552" stroke-width="1" opacity="0.5"></circle>
+<circle cx="150" cy="150" r="15" fill="#C98552"></circle>
+<circle cx="150" cy="150" r="5" fill="#1A1D1D"></circle>
+<line x1="150" y1="2" x2="150" y2="22" stroke="#E9B98C" stroke-width="2"></line>
+</svg>
+<h1 class="g-about-name" style="margin: 40px 0 0; font-family: Fraunces, serif; font-weight: 500; font-size: 128px; line-height: 0.9; letter-spacing: 0.22em; padding-left: 0.22em">GAUSS</h1>
+<p class="g-acro" style="margin: 22px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 16px; letter-spacing: 0.12em; color: #C9C4B6"><span style="color: #E9B98C; font-weight: 600">G</span>UIA <span style="color: #E9B98C; font-weight: 600">A</span>NUAL <span style="color: #E9B98C; font-weight: 600">U</span>NIFICADO DE <span style="color: #E9B98C; font-weight: 600">S</span>OLENIDADES E <span style="color: #E9B98C; font-weight: 600">S</span>USPENSÕES</p>
+<div style="display: flex; align-items: center; gap: 16px; margin-top: 40px; width: 100%; max-width: 760px">
+<span style="flex: 1 1 0; height: 1px; background: #3F4540"></span>
+<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0L9 5L14 7L9 9L7 14L5 9L0 7L5 5Z" fill="#B9A77D"></path></svg>
+<span style="flex: 1 1 0; height: 1px; background: #3F4540"></span>
+</div>
+<p class="g-about-bio" style="margin: 40px 0 0; max-width: 760px; font-family: Fraunces, serif; font-size: 30px; line-height: 1.4; font-weight: 300; color: #EAE1CF">GAUSS é um instrumento de cálculo temporal: um aparelho de bancada de observatório, recalibrado para o seu calendário. Ele mede o ano, localiza cada solenidade e diz quanto falta para a próxima suspensão.</p>
+</section>
+
+<section class="g-about-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<article style="background: #1C2020; border: 1px solid #3F4540; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #E9B98C">I · O NOME</span>
+<h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 28px; line-height: 1.15">Uma homenagem a Carl Friedrich Gauss</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C9C4B6">O matemático alemão publicou, em 1800, um método para encontrar a data da Páscoa em qualquer ano. Foi por ele que este app aprendeu a fazer as contas — e o acrônimo diz o resto.</p>
+</article>
+<article style="background: #1C2020; border: 1px solid #3F4540; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #E9B98C">II · O CÁLCULO</span>
+<h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 28px; line-height: 1.15">A lua, o equinócio e um domingo</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C9C4B6">Desde o Concílio de Niceia, em 325, a Páscoa obedece ao céu: é o primeiro domingo depois da primeira lua cheia que nasce a partir de 21 de março, o equinócio guardado pela Igreja. Por isso ela vagueia entre 22 de março e 25 de abril — e leva consigo o Carnaval e a Semana Santa.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C9C4B6">Séculos depois, Gauss traduziu esse rito celeste em aritmética. Dê ao GAUSS um ano, e ele encontra a lua, o domingo e tudo o que deles decorre.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #D8C9A0">
+<span style="padding: 6px 10px; border-radius: 8px; background: #121414; border: 1px solid #3A3B33">21.03 · EQUINÓCIO</span>
+<span aria-hidden="true" style="color: #B9A77D">→</span>
+<span style="padding: 6px 10px; border-radius: 8px; background: #121414; border: 1px solid #3A3B33">LUA CHEIA</span>
+<span aria-hidden="true" style="color: #B9A77D">→</span>
+<span style="padding: 6px 10px; border-radius: 8px; background: #2E2820; border: 1px solid #6E5A44; color: #E9B98C">DOMINGO</span>
+</div>
+</article>
+<article style="background: #1C2020; border: 1px solid #3F4540; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #E9B98C">III · A ESTÉTICA</span>
+<h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 28px; line-height: 1.15">Almanaque e instrumento</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #C9C4B6">Mostradores, anéis de latão e ponteiros de cobre de um relógio astronômico, sobre a disciplina das tábuas de um almanaque científico. Títulos em serifa editorial; números sempre em monoespaçada, porque aqui datas são medidas.</p>
+</article>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; margin-top: 48px; padding: 24px 0; border-top: 1px solid #3F4540; border-bottom: 1px solid #3F4540">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #B5B2A6">
+<span>TIPOS · FRAUNCES / IBM PLEX SANS / IBM PLEX MONO</span>
+<span>CALENDÁRIO GREGORIANO · 1583 — 4099</span>
+</div>
+<div style="display: flex; gap: 8px" aria-label="Paleta">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #121515; border: 1px solid #6E6650"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #292D2D; border: 1px solid #6E6650"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #718078"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #B9A77D"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #C98552"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #EAE1CF"></span>
+</div>
+</section>
+
+</div>
+</div>
+</template>
+<script type="module" src="/static/sobre.js"></script>
+</body>
+</html>

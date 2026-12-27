@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAUSS — Ajustes</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#121515}
+a{color:#E9B98C}a:hover{color:#EAE1CF}
+.g-paper{background-color:#121515;background-image:linear-gradient(rgba(185,167,125,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(185,167,125,.045) 1px,transparent 1px);background-size:24px 24px}
+.g-nav{transition:background .15s}
+.g-nav:hover{background:#262B2A}
+.g-btn{cursor:pointer;transition:filter .15s,background .15s}
+.g-btn:hover{filter:brightness(1.15)}
+.g-btn:disabled{cursor:not-allowed;filter:none}
+.g-field:focus{outline:none;border-color:#E9B98C;box-shadow:0 0 0 3px rgba(201,133,82,.25)}
+.g-btn:focus-visible,.g-nav:focus-visible{outline:2px solid #C98552;outline-offset:2px}
+
+/* ===== responsivo: tablet ≤1024px, celular ≤600px ===== */
+@media (max-width:1024px){
+.g-wrap{padding-left:28px!important;padding-right:28px!important}
+.g-h1{font-size:60px!important}
+}
+@media (max-width:600px){
+.g-wrap{padding-left:16px!important;padding-right:16px!important;padding-bottom:40px!important}
+.g-head{padding:18px 0 18px!important;gap:14px!important}
+.g-brand svg{width:40px!important;height:40px!important}
+.g-brand-name{font-size:24px!important}
+.g-brand-sub{font-size:9px!important;letter-spacing:0.04em!important}
+.g-navbar{width:100%!important;box-sizing:border-box!important;flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:space-between!important;scrollbar-width:none}
+.g-navbar::-webkit-scrollbar{display:none}
+.g-navbar a{padding:0 12px!important;font-size:13px!important;flex:1 0 auto!important;justify-content:center!important}
+.g-hero{padding:28px 0 22px!important}
+.g-h1{font-size:44px!important}
+.g-lede{font-size:15px!important}
+.g-card{padding:20px 18px!important;border-radius:20px!important}
+}
+
+@media (max-width:1024px){
+.g-setnav{flex:1 1 100%!important;flex-direction:row!important;flex-wrap:wrap!important}
+.g-setnav>button,.g-setnav>a{flex:1 1 auto}
+.g-setnav-div{display:none}
+}
+@media (max-width:600px){
+.g-setnav>button{flex:1 1 0!important;padding:0 12px!important;font-size:14px!important}
+.g-setnav>a{display:none!important}
+.g-keyrow{flex-wrap:wrap!important}
+.g-keyrow input{flex:1 1 100%!important}
+.g-keyrow .g-save{flex:1 1 auto!important}
+.g-two{grid-template-columns:minmax(0,1fr)!important}
+.g-log{overflow-wrap:anywhere}
+.g-choices{flex-wrap:wrap!important}
+.g-tt-title{font-size:28px!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="screen">
+<div class="g-paper" style="min-height: 100vh; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #EAE1CF">
+<div class="g-wrap" style="max-width: 1320px; margin: 0 auto; padding: 0 40px 56px; box-sizing: border-box">
+
+<header class="g-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0 32px; border-bottom: 1px solid #3F4540">
+<a class="g-brand" href="/" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #EAE1CF">
+<svg width="52" height="52" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#292D2D"></circle><circle cx="100" cy="100" r="91" fill="none" stroke="#B9A77D" stroke-width="2"></circle><circle cx="100" cy="100" r="82" fill="none" stroke="#B9A77D" stroke-width="8" stroke-dasharray="1.2 7.387"></circle><path d="M141.01 58.99 A58 58 0 1 0 158 100 L110 100" fill="none" stroke="#D8C9A0" stroke-width="13"></path><circle cx="153.6" cy="77.8" r="7.5" fill="#C98552"></circle><circle cx="100" cy="100" r="10" fill="#C98552"></circle><circle cx="100" cy="100" r="3.5" fill="#292D2D"></circle></svg>
+<span style="display: flex; flex-direction: column; gap: 3px">
+<span class="g-brand-name" style="font-family: Fraunces, serif; font-size: 30px; line-height: 1; font-weight: 600; letter-spacing: 0.2em">GAUSS</span>
+<span class="g-brand-sub" style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA89F">GUIA ANUAL UNIFICADO DE SOLENIDADES E SUSPENSÕES</span>
+</span>
+</a>
+<nav class="g-navbar" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border: 1px solid #3F4540; border-radius: 999px; background: #1C2020">
+<a class="g-nav" href="/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Painel</a>
+<a class="g-nav" href="/lua" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Lua</a>
+<a class="g-nav" href="/cadastros" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Cadastros</a>
+<a href="/ajustes" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #C98552; color: #1A1C1C; text-decoration: none; font-size: 14px; font-weight: 500">Ajustes</a>
+<a class="g-nav" href="/sobre" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Sobre</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.06em">
+<span style="width: 9px; height: 9px; border-radius: 50%; background: {{lampColor}}; box-shadow: 0 0 0 3px {{lampHalo}}"></span>
+<span style="color: #9AA89F">TICKTICK</span>
+<span style="font-weight: 600">{{statusShort}}</span>
+</div>
+</header>
+
+<div class="g-hero" style="display: flex; flex-direction: column; gap: 12px; padding: 44px 0 32px; max-width: 720px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #E9B98C">TÁBUA III · CALIBRAGEM</span>
+<h1 class="g-h1" style="margin: 0; font-family: Fraunces, serif; font-weight: 400; font-size: 72px; line-height: 0.95; letter-spacing: -0.01em">Ajustes</h1>
+<p class="g-lede" style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9C4B6">Preferências do instrumento e conexões com outros serviços.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<nav class="g-setnav" aria-label="Seções de ajustes" style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid #3F4540; border-radius: 20px; background: #1C2020; box-sizing: border-box">
+<button class="g-btn" onClick="{{goGeral}}" aria-current="{{geralCurrent}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-radius: 12px; border: none; background: {{geralBg}}; color: {{geralInk}}; font-size: 15px; font-weight: 500; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Geral</button>
+<button class="g-btn" onClick="{{goInt}}" aria-current="{{intCurrent}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-radius: 12px; border: none; background: {{intBg}}; color: {{intInk}}; font-size: 15px; font-weight: 500; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"></path></svg>Integrações</button>
+<div class="g-setnav-div" style="height: 1px; background: #3F4540; margin: 6px 8px"></div>
+<a href="/sobre" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-radius: 12px; color: #C9C4B6; font-size: 15px; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>Sobre o GAUSS</a>
+</nav>
+
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<sc-if value="{{showInt}}">
+<section class="g-card" style="background: #1C2020; border: 1px solid #3F4540; border-radius: 24px; padding: 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; gap: 18px; align-items: center">
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="55" height="55" rx="16" fill="#151818" stroke="#6E6650"></rect><circle cx="28" cy="28" r="15" stroke="#B9A77D" stroke-width="1.6"></circle><path d="M21 28.5l5 5 10-11" stroke="#E9B98C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9A77D">INTEGRAÇÃO · TAREFAS</span>
+<h2 class="g-tt-title" style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 32px">TickTick</h2>
+</div>
+</div>
+<div style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: #121414; box-shadow: inset 0 0 0 1px #3A3B33; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: {{lampColor}}">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: {{lampColor}}; box-shadow: 0 0 10px {{lampColor}}"></span>{{statusLong}}</div>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C4B6; max-width: 640px">Lança os feriados do ano corrente e do seguinte como tarefas na sua conta TickTick — uma tarefa por data, na lista que você escolher.</p>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="tt-key" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9A77D">API KEY</label>
+<div class="g-keyrow" style="display: flex; gap: 8px">
+<input id="tt-key" class="g-field" type="{{keyType}}" value="{{apiKey}}" onChange="{{onKey}}" placeholder="Cole aqui a chave de API da sua conta" autocomplete="off" spellcheck="false" style="flex: 1 1 auto; min-width: 0; min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1px solid #6E6650; background: #121414; color: #E9B98C; font-family: 'IBM Plex Mono', monospace; font-size: 15px; letter-spacing: 0.04em; box-sizing: border-box">
+<button class="g-btn" onClick="{{toggleShow}}" aria-label="{{showLabel}}" aria-pressed="{{showKey}}" style="width: 52px; height: 52px; flex: none; border-radius: 12px; border: 1px solid #6E6650; background: #232828; color: #D8C9A0; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+<button class="g-btn g-save" onClick="{{saveKey}}" disabled="{{noKey}}" style="min-height: 52px; flex: none; padding: 0 20px; border-radius: 12px; border: 1px solid #6E6650; background: #232828; color: {{saveInk}}; font-size: 15px; font-weight: 500">{{saveLabel}}</button>
+</div>
+</div>
+
+<div class="g-two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="tt-list" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9A77D">LISTA DE DESTINO</label>
+<input id="tt-list" class="g-field" type="text" value="{{listName}}" onChange="{{onList}}" onBlur="{{keepList}}" style="min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1px solid #6E6650; background: #121414; color: #EAE1CF; font-size: 16px; box-sizing: border-box; width: 100%">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="tt-years" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9A77D">ANOS A SINCRONIZAR</span>
+<div role="group" aria-labelledby="tt-years" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{years}}" as="y">
+<button class="g-btn" onClick="{{y.toggle}}" aria-pressed="{{y.on}}" style="min-height: 52px; border-radius: 12px; border: 1px solid {{y.border}}; background: {{y.bg}}; color: {{y.ink}}; font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px">
+<span style="width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid {{y.ink}}; background: {{y.box}}; box-sizing: border-box"></span>{{y.year}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; border-top: 1px solid #3F4540">
+<sc-for list="{{opts}}" as="o">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 56px; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid #2C3130">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 16px; font-weight: 500">{{o.name}}</span>
+<span style="font-size: 14px; color: #B5B2A6">{{o.desc}}</span>
+</div>
+<button class="g-btn" onClick="{{o.toggle}}" aria-pressed="{{o.on}}" aria-label="{{o.name}}" style="width: 52px; height: 30px; border-radius: 999px; border: 1px solid #3F4540; background: {{o.trackBg}}; padding: 0; position: relative">
+<span style="position: absolute; top: 3px; left: {{o.knobLeft}}; width: 22px; height: 22px; border-radius: 50%; background: {{o.knobBg}}; transition: left .15s"></span>
+</button>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div class="g-log" style="flex: 1 1 360px; min-width: 0; border-radius: 16px; background: #0E1010; box-shadow: inset 0 2px 10px rgba(0,0,0,.6), inset 0 0 0 1px #3A3B33; padding: 18px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.9; color: #B7C9A8">
+<div style="font-size: 11px; letter-spacing: 0.14em; color: #B9A77D; margin-bottom: 6px">PRÉ-VISUALIZAÇÃO DO ENVIO</div>
+<sc-for list="{{log}}" as="ln">
+<div style="color: {{ln.ink}}">{{ln.text}}</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #B5B2A6">{{syncHint}}</span>
+<button class="g-btn" onClick="{{sync}}" disabled="{{cantSync}}" style="min-height: 56px; border-radius: 14px; border: none; background: {{syncBg}}; color: {{syncInk}}; font-size: 16px; font-weight: 600">Sincronizar agora</button>
+<button class="g-btn" onClick="{{disconnect}}" disabled="{{noKey}}" style="min-height: 44px; border-radius: 12px; border: 1px solid #3F4540; background: transparent; color: #C9C4B6; font-size: 14px">Remover chave</button>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{showGeral}}">
+<section class="g-card" style="background: #1C2020; border: 1px solid #3F4540; border-radius: 24px; padding: 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0 0 10px; font-family: Fraunces, serif; font-weight: 500; font-size: 32px">Geral</h2>
+<sc-for list="{{general}}" as="g">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid #2C3130">
+<div style="display: flex; flex-direction: column; gap: 3px; flex: 1 1 260px">
+<span style="font-size: 16px; font-weight: 500">{{g.name}}</span>
+<span style="font-size: 14px; color: #B5B2A6">{{g.desc}}</span>
+</div>
+<div class="g-choices" role="group" aria-label="{{g.name}}" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #121414; box-shadow: inset 0 0 0 1px #3A3B33">
+<sc-for list="{{g.choices}}" as="c">
+<button class="g-btn" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 44px; padding: 0 16px; border-radius: 9px; border: none; background: {{c.bg}}; color: {{c.ink}}; font-family: 'IBM Plex Mono', monospace; font-size: 13px">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+</div>
+</div>
+
+</div>
+</div>
+</template>
+<script type="module" src="/static/ajustes.js"></script>
+</body>
+</html>

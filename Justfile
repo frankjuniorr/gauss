@@ -5,6 +5,7 @@ run:
 test:
     go vet ./...
     go test ./...
+    node --test internal/web/calendar.test.mjs
 
 image:
     docker build -t gauss:dev .
