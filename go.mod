@@ -1,3 +1,3 @@
-module github.com/frankjuniorr/go-app-template
+module github.com/frankjuniorr/gauss
 
 go 1.27

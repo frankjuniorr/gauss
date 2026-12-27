@@ -7,7 +7,7 @@ test:
     go test ./...
 
 image:
-    docker build -t go-app-template:dev .
+    docker build -t gauss:dev .
 
 # Release recipe. Copy it into the repository's Justfile. Needs git, gh, curl and docker.
 

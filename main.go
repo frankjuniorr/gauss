@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/frankjuniorr/go-app-template/internal/web"
+	"github.com/frankjuniorr/gauss/internal/web"
 )
 
 // version is set at build time (-ldflags "-X main.version=1.2.3").
