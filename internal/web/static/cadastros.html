@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAUSS — Cadastros</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#121515}
+a{color:#E9B98C}a:hover{color:#EAE1CF}
+.g-paper{background-color:#121515;background-image:linear-gradient(rgba(185,167,125,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(185,167,125,.045) 1px,transparent 1px);background-size:24px 24px}
+.g-nav{transition:background .15s}
+.g-nav:hover{background:#262B2A}
+.g-row:hover{background:rgba(185,167,125,.08)}
+.g-btn{cursor:pointer;transition:filter .15s,background .15s}
+.g-btn:hover{filter:brightness(1.12)}
+.g-field{transition:border-color .15s}
+.g-field:focus{outline:none;border-color:#E9B98C;box-shadow:0 0 0 3px rgba(201,133,82,.25)}
+.g-btn:focus-visible,.g-nav:focus-visible{outline:2px solid #A66D43;outline-offset:2px}
+
+/* ===== responsivo: tablet ≤1024px, celular ≤600px ===== */
+@media (max-width:1024px){
+.g-wrap{padding-left:28px!important;padding-right:28px!important}
+.g-h1{font-size:60px!important}
+}
+@media (max-width:600px){
+.g-wrap{padding-left:16px!important;padding-right:16px!important;padding-bottom:40px!important}
+.g-head{padding:18px 0 18px!important;gap:14px!important}
+.g-brand svg{width:40px!important;height:40px!important}
+.g-brand-name{font-size:24px!important}
+.g-brand-sub{font-size:9px!important;letter-spacing:0.04em!important}
+.g-navbar{width:100%!important;box-sizing:border-box!important;flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:space-between!important;scrollbar-width:none}
+.g-navbar::-webkit-scrollbar{display:none}
+.g-navbar a{padding:0 12px!important;font-size:13px!important;flex:1 0 auto!important;justify-content:center!important}
+.g-hero{padding:28px 0 22px!important}
+.g-h1{font-size:44px!important}
+.g-lede{font-size:15px!important}
+.g-card{padding:20px 18px!important;border-radius:20px!important}
+}
+
+@media (max-width:1024px){
+.g-aside{flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-start!important}
+.g-aside>*{flex:1 1 320px;min-width:0}
+}
+@media (max-width:600px){
+.g-counts{width:100%}
+.g-counts>div{flex:1 1 0;min-width:0!important;padding:10px 8px!important}
+.g-tbox{margin:0 -6px!important;overflow-x:visible!important}
+.g-ftable{min-width:0!important}
+.g-frow{grid-template-columns:52px minmax(0,1fr) 54px 40px!important;grid-template-areas:"date name tog del" "date cat tog del"!important;row-gap:4px!important;column-gap:10px!important;padding:10px 6px!important}
+.c-date{grid-area:date}.c-name{grid-area:name}.c-cat{grid-area:cat}.c-tog{grid-area:tog}.c-del{grid-area:del}
+.g-orow{min-width:0!important;grid-template-columns:minmax(0,1fr) auto 40px!important;grid-template-areas:"date cat del" "name name del"!important;row-gap:4px!important;padding:10px 6px!important}
+.g-form{padding:20px 18px!important}
+.g-card svg{flex-shrink:0}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="screen">
+<div class="g-paper" style="min-height: 100vh; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #EAE1CF">
+<div class="g-wrap" style="max-width: 1320px; margin: 0 auto; padding: 0 40px 56px; box-sizing: border-box">
+
+<header class="g-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0 32px; border-bottom: 1px solid #3F4540">
+<a class="g-brand" href="/" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #EAE1CF">
+<svg width="52" height="52" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#292D2D"></circle><circle cx="100" cy="100" r="91" fill="none" stroke="#B9A77D" stroke-width="2"></circle><circle cx="100" cy="100" r="82" fill="none" stroke="#B9A77D" stroke-width="8" stroke-dasharray="1.2 7.387"></circle><path d="M141.01 58.99 A58 58 0 1 0 158 100 L110 100" fill="none" stroke="#D8C9A0" stroke-width="13"></path><circle cx="153.6" cy="77.8" r="7.5" fill="#C98552"></circle><circle cx="100" cy="100" r="10" fill="#C98552"></circle><circle cx="100" cy="100" r="3.5" fill="#292D2D"></circle></svg>
+<span style="display: flex; flex-direction: column; gap: 3px">
+<span class="g-brand-name" style="font-family: Fraunces, serif; font-size: 30px; line-height: 1; font-weight: 600; letter-spacing: 0.2em">GAUSS</span>
+<span class="g-brand-sub" style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA89F">GUIA ANUAL UNIFICADO DE SOLENIDADES E SUSPENSÕES</span>
+</span>
+</a>
+<nav class="g-navbar" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border: 1px solid #3F4540; border-radius: 999px; background: #1C2020">
+<a class="g-nav" href="/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Painel</a>
+<a class="g-nav" href="/lua" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Lua</a>
+<a href="/cadastros" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #C98552; color: #1A1C1C; text-decoration: none; font-size: 14px; font-weight: 500">Cadastros</a>
+<a class="g-nav" href="/ajustes" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Ajustes</a>
+<a class="g-nav" href="/sobre" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Sobre</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.06em">
+<span style="color: #9AA89F">REGISTROS</span>
+<span style="font-weight: 600">{{totalCount}}</span>
+</div>
+</header>
+
+<div class="g-hero" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 44px 0 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #E9B98C">TÁBUA II · REGISTRO DE DATAS</span>
+<h1 class="g-h1" style="margin: 0; font-family: Fraunces, serif; font-weight: 400; font-size: 72px; line-height: 0.95; letter-spacing: -0.01em">Cadastros</h1>
+<p class="g-lede" style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9C4B6">Datas fixas se repetem todo ano no mesmo dia. Eventos pontuais valem só para a data marcada — um feriado municipal deste ano, uma folga combinada, um recesso.</p>
+</div>
+<div class="g-counts" style="display: flex; gap: 10px; font-family: 'IBM Plex Mono', monospace">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 18px; border: 1px solid #3F4540; border-radius: 14px; background: #1C2020; min-width: 84px">
+<span style="font-size: 26px; font-weight: 600">{{fixedActive}}</span>
+<span style="font-size: 10px; letter-spacing: 0.12em; color: #9AA89F">FIXOS ATIVOS</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 18px; border: 1px solid #3F4540; border-radius: 14px; background: #1C2020; min-width: 84px">
+<span style="font-size: 26px; font-weight: 600">{{oneCount}}</span>
+<span style="font-size: 10px; letter-spacing: 0.12em; color: #9AA89F">PONTUAIS</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 18px; border: 1px solid #3F4540; border-radius: 14px; background: #241F19; box-shadow: inset 0 0 0 1px #6E5A44; color: #EAE1CF; min-width: 84px">
+<span style="font-size: 26px; font-weight: 600; color: #E9B98C">{{dynCount}}</span>
+<span style="font-size: 10px; letter-spacing: 0.12em; color: #B9A77D">MÓVEIS</span>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<section class="g-card" style="background: #1C2020; border: 1px solid #3F4540; border-radius: 24px; padding: 26px 28px 14px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid #3F4540">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 28px">Feriados fixos</h2>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #9AA89F">REPETEM-SE TODO ANO · DD/MM</span>
+</div>
+<div class="g-tbox" style="overflow-x: auto; margin: 0 -12px">
+<div class="g-ftable" role="table" aria-label="Feriados fixos" style="min-width: 520px">
+<sc-for list="{{fixed}}" as="f">
+<div role="row" class="g-row g-frow" style="display: grid; grid-template-columns: 70px minmax(0, 1fr) 86px 64px 44px; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #2C3130; border-radius: 6px">
+<span role="cell" class="c-date" style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 600; color: {{f.ink}}">{{f.date}}</span>
+<span role="cell" class="c-name" style="font-family: Fraunces, serif; font-size: 18px; color: {{f.ink}}">{{f.name}}</span>
+<span role="cell" class="c-cat" style="justify-self: start; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 999px; border: 1px solid {{f.tagColor}}; color: {{f.tagColor}}">{{f.cat}}</span>
+<button role="cell" class="g-btn c-tog" onClick="{{f.toggle}}" aria-pressed="{{f.on}}" aria-label="Ativar ou desativar {{f.name}}" style="width: 52px; height: 30px; border-radius: 999px; border: 1px solid #3F4540; background: {{f.trackBg}}; padding: 0; position: relative; justify-self: center">
+<span style="position: absolute; top: 3px; left: {{f.knobLeft}}; width: 22px; height: 22px; border-radius: 50%; background: {{f.knobBg}}; transition: left .15s"></span>
+</button>
+<button role="cell" class="g-btn c-del" onClick="{{f.remove}}" aria-label="Remover {{f.name}}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: #8A877D; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="g-card" style="background: #1C2020; border: 1px solid #3F4540; border-radius: 24px; padding: 26px 28px 18px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid #3F4540">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 28px">Eventos pontuais</h2>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #9AA89F">VALEM UMA ÚNICA VEZ · DD/MM/AAAA</span>
+</div>
+<sc-if value="{{noOnes}}">
+<div style="display: flex; align-items: center; gap: 20px; padding: 28px 4px 14px">
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#E9B98C" stroke-width="1.4" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke-dasharray="2 4"></circle><circle cx="32" cy="32" r="18"></circle><path d="M32 14v6M32 44v6M14 32h6M44 32h6"></path><circle cx="32" cy="32" r="3" fill="#E9B98C"></circle></svg>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: Fraunces, serif; font-style: italic; font-size: 22px">Nenhum evento pontual registrado.</span>
+<span style="font-size: 15px; color: #C9C4B6; line-height: 1.5">Use o painel <strong>Nova entrada</strong> e escolha a recorrência <strong>Pontual</strong> para lançar um feriado ou uma folga de data única.</span>
+</div>
+</div>
+</sc-if>
+<div class="g-tbox" style="overflow-x: auto; margin: 0 -12px">
+<sc-for list="{{ones}}" as="o">
+<div class="g-row g-orow" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 86px 44px; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #2C3130; border-radius: 6px; min-width: 480px">
+<span class="c-date" style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600">{{o.date}}</span>
+<span class="c-name" style="font-family: Fraunces, serif; font-size: 18px">{{o.name}}</span>
+<span class="c-cat" style="justify-self: start; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 999px; border: 1px solid {{o.tagColor}}; color: {{o.tagColor}}">{{o.cat}}</span>
+<button class="g-btn c-del" onClick="{{o.remove}}" aria-label="Remover {{o.name}}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: #8A877D; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</section>
+
+</div>
+
+<aside class="g-aside" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<form class="g-form" onSubmit="{{submit}}" style="background: #181B1B; color: #EAE1CF; border-radius: 24px; padding: 26px; box-sizing: border-box; box-shadow: inset 0 0 0 1px #4A4A3E; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 26px; color: #EAE1CF">Nova entrada</h2>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9A77D">FICHA Nº {{nextId}}</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="lbl-rec" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9A77D">RECORRÊNCIA</span>
+<div role="group" aria-labelledby="lbl-rec" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #1A1D1D; box-shadow: inset 0 0 0 1px #3A3B33">
+<button type="button" class="g-btn" onClick="{{setFixed}}" aria-pressed="{{isFixed}}" style="min-height: 44px; border-radius: 10px; border: none; background: {{recFixedBg}}; color: {{recFixedInk}}; font-size: 14px; font-weight: 500">Fixo anual</button>
+<button type="button" class="g-btn" onClick="{{setOne}}" aria-pressed="{{isOne}}" style="min-height: 44px; border-radius: 10px; border: none; background: {{recOneBg}}; color: {{recOneInk}}; font-size: 14px; font-weight: 500">Pontual</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="lbl-cat" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9A77D">CATEGORIA</span>
+<div role="group" aria-labelledby="lbl-cat" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #1A1D1D; box-shadow: inset 0 0 0 1px #3A3B33">
+<button type="button" class="g-btn" onClick="{{setHol}}" aria-pressed="{{isHol}}" style="min-height: 44px; border-radius: 10px; border: none; background: {{catHolBg}}; color: {{catHolInk}}; font-size: 14px; font-weight: 500">Feriado</button>
+<button type="button" class="g-btn" onClick="{{setOff}}" aria-pressed="{{isOff}}" style="min-height: 44px; border-radius: 10px; border: none; background: {{catOffBg}}; color: {{catOffInk}}; font-size: 14px; font-weight: 500">Folga</button>
+</div>
+</div>
+
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9A77D">NOME</span>
+<input class="g-field" type="text" value="{{fName}}" onChange="{{onName}}" placeholder="Ex.: Aniversário da cidade" style="min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #6E6650; background: #1A1D1D; color: #EAE1CF; font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; box-sizing: border-box; width: 100%">
+</label>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9A77D">DIA</span>
+<input class="g-field" type="number" min="1" max="31" value="{{fDay}}" onChange="{{onDay}}" placeholder="DD" style="min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid #6E6650; background: #1A1D1D; color: #E9B98C; font-family: 'IBM Plex Mono', monospace; font-size: 18px; box-sizing: border-box; width: 100%">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9A77D">MÊS</span>
+<input class="g-field" type="number" min="1" max="12" value="{{fMonth}}" onChange="{{onMonth}}" placeholder="MM" style="min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid #6E6650; background: #1A1D1D; color: #E9B98C; font-family: 'IBM Plex Mono', monospace; font-size: 18px; box-sizing: border-box; width: 100%">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; opacity: {{yearOpacity}}">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #B9A77D">ANO</span>
+<input class="g-field" type="number" min="1583" max="4099" value="{{fYear}}" onChange="{{onYear}}" disabled="{{isFixed}}" placeholder="AAAA" style="min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid #6E6650; background: #1A1D1D; color: #E9B98C; font-family: 'IBM Plex Mono', monospace; font-size: 18px; box-sizing: border-box; width: 100%">
+</label>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #1A1D1D; box-shadow: inset 0 0 0 1px #3A3B33; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{hintInk}}">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: {{hintInk}}; flex: none"></span>
+<span>{{hint}}</span>
+</div>
+
+<button type="submit" class="g-btn" style="min-height: 52px; border-radius: 14px; border: none; background: #C98552; color: #1F2323; font-size: 16px; font-weight: 600; letter-spacing: 0.02em">Registrar entrada</button>
+</form>
+
+<section class="g-card" style="background: #1C2020; border: 1px solid #3F4540; border-radius: 24px; padding: 24px 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid #3F4540">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 500; font-size: 24px">Regras móveis</h2>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #9AA89F">CALCULADAS</span>
+</div>
+<sc-for list="{{rules}}" as="r">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 56px; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #2C3130">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: Fraunces, serif; font-size: 18px">{{r.name}}</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #9AA89F">{{r.rule}}</span>
+</div>
+<button class="g-btn" onClick="{{r.toggle}}" aria-pressed="{{r.on}}" aria-label="Ativar ou desativar {{r.name}}" style="width: 52px; height: 30px; border-radius: 999px; border: 1px solid #3F4540; background: {{r.trackBg}}; padding: 0; position: relative">
+<span style="position: absolute; top: 3px; left: {{r.knobLeft}}; width: 22px; height: 22px; border-radius: 50%; background: {{r.knobBg}}; transition: left .15s"></span>
+</button>
+</div>
+</sc-for>
+</section>
+
+</aside>
+</div>
+
+</div>
+</div>
+</template>
+<script type="module" src="/static/cadastros.js"></script>
+</body>
+</html>

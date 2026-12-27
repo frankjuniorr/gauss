@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAUSS — Painel</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#121515}
+a{color:#E9B98C}a:hover{color:#EAE1CF}
+.g-paper{background-color:#121515;background-image:linear-gradient(rgba(185,167,125,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(185,167,125,.045) 1px,transparent 1px);background-size:24px 24px}
+.g-nav{transition:background .15s,color .15s}
+.g-nav:hover{background:#262B2A;color:#EAE1CF}
+.g-key{transition:background .15s,border-color .15s;cursor:pointer}
+.g-key:hover{background:#353A3A;border-color:#D8C9A0}
+.g-key:focus-visible,.g-nav:focus-visible{outline:2px solid #A66D43;outline-offset:2px}
+.g-row:hover{background:rgba(185,167,125,.08)}
+
+/* ===== responsivo: tablet ≤1024px, celular ≤600px ===== */
+@media (max-width:1024px){
+.g-wrap{padding-left:28px!important;padding-right:28px!important}
+.g-h1{font-size:60px!important}
+}
+@media (max-width:600px){
+.g-wrap{padding-left:16px!important;padding-right:16px!important;padding-bottom:40px!important}
+.g-head{padding:18px 0 18px!important;gap:14px!important}
+.g-brand svg{width:40px!important;height:40px!important}
+.g-brand-name{font-size:24px!important}
+.g-brand-sub{font-size:9px!important;letter-spacing:0.04em!important}
+.g-navbar{width:100%!important;box-sizing:border-box!important;flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:space-between!important;scrollbar-width:none}
+.g-navbar::-webkit-scrollbar{display:none}
+.g-navbar a{padding:0 12px!important;font-size:13px!important;flex:1 0 auto!important;justify-content:center!important}
+.g-hero{padding:28px 0 22px!important}
+.g-h1{font-size:44px!important}
+.g-lede{font-size:15px!important}
+.g-card{padding:20px 18px!important;border-radius:20px!important}
+}
+
+@media (max-width:1024px){
+.g-sidecol{flex-direction:row!important;flex-wrap:wrap!important}
+.g-sidecol>*{flex:1 1 300px!important;min-width:0}
+.g-dial{max-width:480px!important}
+.g-nextnum{font-size:128px!important}
+.g-yearsel{flex-wrap:wrap!important}
+.g-yeardisp{order:-1;flex:1 1 100%!important;font-size:26px!important}
+.g-yearsel .g-key{flex:1 1 0!important;min-width:0!important}
+}
+@media (max-width:600px){
+.g-dialcard{padding:18px 14px!important;border-radius:22px!important}
+.g-dial-year{font-size:38px!important}
+.g-dial-l1{font-size:10px!important}
+.g-dial-l2{font-size:9px!important}
+.g-mlabel{font-size:9px!important}
+.g-legend{gap:10px 16px!important;font-size:10px!important}
+.g-nextnum{font-size:112px!important}
+.g-nextname{font-size:24px!important}
+.g-ledger-year{font-size:52px!important}
+.g-ltable-box{margin:0 -6px!important;overflow-x:visible!important}
+.g-ltable{min-width:0!important}
+.g-lrow{grid-template-columns:12px auto minmax(0,1fr) auto!important;grid-template-areas:"lamp date wd badge" ". name name name"!important;row-gap:4px!important;column-gap:10px!important}
+.c-lamp{grid-area:lamp}.c-date{grid-area:date}.c-wd{grid-area:wd}.c-name{grid-area:name}.c-badge{grid-area:badge}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="screen">
+<div class="g-paper" style="min-height: 100vh; font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #EAE1CF">
+<div class="g-wrap" style="max-width: 1320px; margin: 0 auto; padding: 0 40px 56px; box-sizing: border-box">
+
+<header class="g-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0 32px; border-bottom: 1px solid #3F4540">
+<a class="g-brand" href="/" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #EAE1CF">
+<svg width="52" height="52" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#292D2D"></circle><circle cx="100" cy="100" r="91" fill="none" stroke="#B9A77D" stroke-width="2"></circle><circle cx="100" cy="100" r="82" fill="none" stroke="#B9A77D" stroke-width="8" stroke-dasharray="1.2 7.387"></circle><path d="M141.01 58.99 A58 58 0 1 0 158 100 L110 100" fill="none" stroke="#D8C9A0" stroke-width="13"></path><circle cx="153.6" cy="77.8" r="7.5" fill="#C98552"></circle><circle cx="100" cy="100" r="10" fill="#C98552"></circle><circle cx="100" cy="100" r="3.5" fill="#292D2D"></circle></svg>
+<span style="display: flex; flex-direction: column; gap: 3px">
+<span class="g-brand-name" style="font-family: Fraunces, serif; font-size: 30px; line-height: 1; font-weight: 600; letter-spacing: 0.2em">GAUSS</span>
+<span class="g-brand-sub" style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA89F">GUIA ANUAL UNIFICADO DE SOLENIDADES E SUSPENSÕES</span>
+</span>
+</a>
+<nav class="g-navbar" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border: 1px solid #3F4540; border-radius: 999px; background: #1C2020">
+<a href="/" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #C98552; color: #1A1C1C; text-decoration: none; font-size: 14px; font-weight: 500">Painel</a>
+<a class="g-nav" href="/lua" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Lua</a>
+<a class="g-nav" href="/cadastros" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Cadastros</a>
+<a class="g-nav" href="/ajustes" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Ajustes</a>
+<a class="g-nav" href="/sobre" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #EAE1CF; text-decoration: none; font-size: 14px; font-weight: 500">Sobre</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.06em">
+<span style="width: 9px; height: 9px; border-radius: 50%; background: #C98552; box-shadow: 0 0 0 3px rgba(201,133,82,.25)"></span>
+<span style="color: #9AA89F">HOJE</span>
+<span style="font-weight: 600">{{todayLabel}}</span>
+</div>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px">
+
+<div class="g-dialcard" style="flex: 1 1 560px; min-width: 0; background: #1F2323; border-radius: 28px; padding: 28px; box-sizing: border-box; box-shadow: inset 0 0 0 1px #4A4A3E, inset 0 0 0 7px #1F2323, inset 0 0 0 8px #3A3B33; color: #EAE1CF">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #B9A77D; padding: 4px 8px 0">
+<span>MOSTRADOR ANUAL</span>
+<span>Nº {{base}} · {{daysInYear}} DIAS</span>
+</div>
+<div class="g-dial" style="position: relative; width: 100%; max-width: 540px; aspect-ratio: 1 / 1; margin: 12px auto 0">
+<svg viewBox="0 0 480 480" style="position: absolute; inset: 0; width: 100%; height: 100%" role="img" aria-label="Mostrador do ano com os feriados marcados">
+<circle cx="240" cy="240" r="234" fill="#171A1A" stroke="#6E6650" stroke-width="1"></circle>
+<circle cx="240" cy="240" r="226" fill="none" stroke="#8C8063" stroke-width="7" stroke-dasharray="0.8 11.033"></circle>
+<circle cx="240" cy="240" r="218" fill="none" stroke="#B9A77D" stroke-width="1"></circle>
+<circle cx="240" cy="240" r="192" fill="none" stroke="#B9A77D" stroke-width="1"></circle>
+<circle cx="240" cy="240" r="184" fill="none" stroke="#6E6650" stroke-width="10" stroke-dasharray="0.7 2.4674"></circle>
+<circle cx="240" cy="240" r="172" fill="none" stroke="#B9A77D" stroke-width="1"></circle>
+<g stroke="#D8C9A0" stroke-width="1.6">
+<line x1="240.0" y1="68.0" x2="240.0" y2="44.0"></line>
+<line x1="327.5" y1="91.9" x2="339.7" y2="71.3"></line>
+<line x1="386.2" y1="149.3" x2="406.6" y2="136.7"></line>
+<line x1="412.0" y1="236.3" x2="436.0" y2="235.8"></line>
+<line x1="391.4" y1="321.7" x2="412.5" y2="333.1"></line>
+<line x1="328.8" y1="387.3" x2="341.1" y2="407.9"></line>
+<line x1="244.4" y1="411.9" x2="245.1" y2="435.9"></line>
+<line x1="156.4" y1="390.3" x2="144.7" y2="411.3"></line>
+<line x1="91.5" y1="326.9" x2="70.8" y2="339.0"></line>
+<line x1="68.0" y1="242.2" x2="44.0" y2="242.5"></line>
+<line x1="90.8" y1="154.4" x2="70.0" y2="142.5"></line>
+<line x1="152.5" y1="91.9" x2="140.3" y2="71.3"></line>
+</g>
+<circle cx="240" cy="240" r="140" fill="none" stroke="#9AA89F" stroke-width="1" stroke-dasharray="2 5"></circle>
+<circle cx="240" cy="240" r="124" fill="none" stroke="#2F3532" stroke-width="5"></circle>
+<path d="{{arcPath}}" fill="none" stroke="#B9A77D" stroke-width="5" stroke-linecap="round"></path>
+<circle cx="240" cy="240" r="108" fill="#232828" stroke="#B9A77D" stroke-width="1"></circle>
+<circle cx="240" cy="240" r="100" fill="none" stroke="#3A3B33" stroke-width="1"></circle>
+<g opacity="{{handOpacity}}">
+<line x1="{{hand.x1}}" y1="{{hand.y1}}" x2="{{hand.x2}}" y2="{{hand.y2}}" stroke="#C98552" stroke-width="3" stroke-linecap="round"></line>
+<circle cx="{{hand.x1}}" cy="{{hand.y1}}" r="5" fill="#C98552"></circle>
+<circle cx="{{hand.x2}}" cy="{{hand.y2}}" r="3" fill="#EAE1CF"></circle>
+</g>
+</svg>
+<sc-for list="{{monthLabels}}" as="ml">
+<span class="g-mlabel" style="position: absolute; left: {{ml.left}}; top: {{ml.top}}; transform: translate(-50%, -50%); font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #D8C9A0">{{ml.label}}</span>
+</sc-for>
+<sc-for list="{{markers}}" as="mk">
+<span title="{{mk.title}}" style="position: absolute; left: {{mk.left}}; top: {{mk.top}}; transform: translate(-50%, -50%); width: {{mk.size}}; height: {{mk.size}}; border-radius: 50%; box-sizing: border-box; background: {{mk.fill}}; border: {{mk.bw}} solid {{mk.stroke}}; box-shadow: {{mk.glow}}"></span>
+</sc-for>
+<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 40%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #9AA89F">ANNO</span>
+<span class="g-dial-year" style="font-family: Fraunces, serif; font-size: 56px; line-height: 1; font-weight: 500; color: #EAE1CF; font-variant-numeric: lining-nums">{{base}}</span>
+<span class="g-dial-l1" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #D8C9A0; margin-top: 4px">{{dialLine1}}</span>
+<span class="g-dial-l2" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #9AA89F">{{dialLine2}}</span>
+</div>
+</div>
+<div class="g-legend" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #C9C2B0">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 11px; height: 11px; border-radius: 50%; background: #C98552; box-shadow: 0 0 0 3px rgba(201,133,82,.25)"></span>A VIR</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 11px; height: 11px; border-radius: 50%; box-sizing: border-box; border: 2px solid #7E8A83"></span>DECORRIDO</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 18px; height: 3px; border-radius: 2px; background: #C98552"></span>PONTEIRO · HOJE</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 18px; height: 4px; border-radius: 2px; background: #B9A77D"></span>ANO PERCORRIDO</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid #6E6650"></span>FIM DE SEMANA</span>
+</div>
+</div>
+
+<div class="g-sidecol" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<div class="g-card" style="flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; background: #1C2020; border: 1px solid #3F4540; border-radius: 24px; padding: 26px 28px; box-sizing: border-box; position: relative; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #9AA89F">
+<span>PRÓXIMA SUSPENSÃO</span>
+<span style="padding: 4px 10px; border: 1px solid #E9B98C; border-radius: 999px; color: #E9B98C">{{nextKind}}</span>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 14px; margin-top: 14px">
+<span class="g-nextnum" style="font-family: Fraunces, serif; font-size: 160px; line-height: 0.86; font-weight: 400; color: #EAE1CF; font-variant-numeric: lining-nums tabular-nums">{{nextDays}}</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.12em; color: #9AA89F; padding-bottom: 8px">{{nextUnit}}</span>
+</div>
+<div style="height: 1px; background: #3F4540; margin: 20px 0 14px"></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<span class="g-nextname" style="font-family: Fraunces, serif; font-style: italic; font-size: 30px; line-height: 1.1">{{nextName}}</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.06em; font-weight: 500">{{nextDate}}</span>
+</div>
+</div>
+
+<div class="g-card" style="background: #181B1B; border-radius: 24px; padding: 24px 26px; box-sizing: border-box; color: #EAE1CF; box-shadow: inset 0 0 0 1px #4A4A3E">
+<div style="display: flex; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #B9A77D">
+<span>SELETOR DE ANOS</span>
+<span style="color: #9AA89F">{{base}} — {{baseNext}}</span>
+</div>
+<div class="g-yearsel" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px">
+<button class="g-key" onClick="{{back10}}" aria-label="Voltar dez anos" style="min-width: 52px; height: 52px; border-radius: 14px; background: #232828; border: 1px solid #6E6650; color: #D8C9A0; font-family: 'IBM Plex Mono', monospace; font-size: 13px">−10</button>
+<button class="g-key" onClick="{{back1}}" aria-label="Ano anterior" style="min-width: 52px; height: 52px; border-radius: 14px; background: #232828; border: 1px solid #6E6650; color: #D8C9A0; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<div class="g-yeardisp" style="flex: 1 1 auto; height: 64px; border-radius: 14px; background: #121414; box-shadow: inset 0 2px 8px rgba(0,0,0,.6), inset 0 0 0 1px #3A3B33; display: flex; align-items: center; justify-content: center; gap: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 30px; font-weight: 500; letter-spacing: 0.08em; color: #E9B98C">
+<span>{{base}}</span><span style="font-size: 16px; color: #6E6650">/</span><span style="color: #D8C9A0">{{baseNext}}</span>
+</div>
+<button class="g-key" onClick="{{fwd1}}" aria-label="Próximo ano" style="min-width: 52px; height: 52px; border-radius: 14px; background: #232828; border: 1px solid #6E6650; color: #D8C9A0; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+<button class="g-key" onClick="{{fwd10}}" aria-label="Avançar dez anos" style="min-width: 52px; height: 52px; border-radius: 14px; background: #232828; border: 1px solid #6E6650; color: #D8C9A0; font-family: 'IBM Plex Mono', monospace; font-size: 13px">+10</button>
+</div>
+<button class="g-key" onClick="{{reset}}" style="margin-top: 12px; width: 100%; min-height: 44px; border-radius: 12px; background: transparent; border: 1px dashed #6E6650; color: #D8C9A0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em">RECALIBRAR PARA O ANO CORRENTE</button>
+</div>
+
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 40px">
+<sc-for list="{{ledgers}}" as="lg">
+<div class="g-card" style="flex: 1 1 540px; min-width: 0; background: #1C2020; border: 1px solid #3F4540; border-radius: 24px; padding: 28px 28px 18px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #9AA89F">{{lg.kicker}}</span>
+<span class="g-ledger-year" style="font-family: Fraunces, serif; font-size: 64px; line-height: 0.9; font-weight: 500; font-variant-numeric: lining-nums">{{lg.year}}</span>
+</div>
+<div style="display: flex; gap: 10px; font-family: 'IBM Plex Mono', monospace">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 16px; border-radius: 14px; background: #241F19; box-shadow: inset 0 0 0 1px #6E5A44; min-width: 72px">
+<span style="font-size: 28px; font-weight: 600; line-height: 1.1; color: #E9B98C">{{lg.useful}}</span>
+<span style="font-size: 10px; letter-spacing: 0.14em; color: #D8C9A0">ÚTEIS</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 16px; border-radius: 14px; background: #151818; box-shadow: inset 0 0 0 1px #3F4540; min-width: 72px">
+<span style="font-size: 28px; font-weight: 500; line-height: 1.1; color: #EAE1CF">{{lg.total}}</span>
+<span style="font-size: 10px; letter-spacing: 0.14em; color: #9AA89F">TOTAL</span>
+</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 4px; margin: 18px 0 6px; height: 12px">
+<sc-for list="{{lg.segs}}" as="sg">
+<span style="flex: 1 1 0; height: {{sg.h}}; border-radius: 2px; background: {{sg.bg}}; border: 1px solid {{sg.border}}; box-sizing: border-box"></span>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #9AA89F">
+<span>{{lg.passed}} DE {{lg.total}} DECORRIDOS · {{lg.usefulLeft}} ÚTEIS PELA FRENTE</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 18px; height: 10px; border-radius: 2px; background: repeating-linear-gradient(135deg, #3F4540 0 2px, transparent 2px 5px); border: 1px solid #3F4540"></span>{{lg.weekend}} NO FIM DE SEMANA</span>
+</div>
+<div class="g-ltable-box" style="overflow-x: auto; margin: 0 -12px">
+<div class="g-ltable" role="table" aria-label="Feriados de {{lg.year}}" style="min-width: 500px">
+<sc-for list="{{lg.items}}" as="it">
+<div role="row" class="g-row g-lrow" style="display: grid; grid-template-columns: 22px 104px 56px minmax(0, 1fr) 96px; align-items: center; gap: 10px; padding: {{it.pad}}; border-bottom: 1px solid #2C3130; border-radius: 6px; background: {{it.rowBg}}">
+<span role="cell" class="c-lamp" style="width: {{it.lampSize}}; height: {{it.lampSize}}; border-radius: 50%; box-sizing: border-box; background: {{it.lampFill}}; border: {{it.lampBorder}}; justify-self: center"></span>
+<span role="cell" class="c-date" style="font-family: 'IBM Plex Mono', monospace; font-size: {{it.dateSize}}; font-weight: {{it.dateWeight}}; color: {{it.ink}}; letter-spacing: 0.02em">{{it.date}}</span>
+<span role="cell" class="c-wd" style="justify-self: start; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: {{it.wdInk}}; padding: {{it.wdPad}}; border-radius: 6px; border: {{it.wdBorder}}">{{it.wd}}</span>
+<span role="cell" class="c-name" style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<span style="font-family: Fraunces, serif; font-size: {{it.nameSize}}; font-style: {{it.nameStyle}}; line-height: 1.2; color: {{it.ink}}">{{it.name}}</span>
+<sc-if value="{{it.movel}}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 2px 7px; border-radius: 999px; border: 1px solid {{it.tagColor}}; color: {{it.tagColor}}">{{it.kind}}</span></sc-if>
+</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: {{it.soft}}">{{it.note}}</span>
+</span>
+<span role="cell" class="c-badge" style="justify-self: end; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.04em; padding: 5px 10px; border-radius: 999px; background: {{it.badgeBg}}; color: {{it.badgeInk}}; border: {{it.badgeBorder}}; white-space: nowrap">{{it.label}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-for>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 18px; border-top: 1px solid #3F4540; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #9AA89F">
+<span>GAUSS · INSTRUMENTO DE CÁLCULO TEMPORAL</span>
+<span>PÁSCOA PELO MÉTODO DE GAUSS (1800) · CARNAVAL E SEMANA SANTA DERIVADOS</span>
+</footer>
+
+</div>
+</div>
+</template>
+<script type="module" src="/static/painel.js"></script>
+</body>
+</html>
