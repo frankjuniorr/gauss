@@ -1,5 +1,5 @@
 import { DCLogic, api, change, mount, store } from "./runtime.js";
-import { formatDay, iso, p2, suspensions, today as now } from "./calendar.js";
+import { formatDay, iso, p2, suspensions, today as now, weekendOnly } from "./calendar.js";
 
 const stamp = d => formatDay(d) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
 
@@ -18,7 +18,7 @@ class Component extends DCLogic {
     const busy = !!st.busy;
     // saves the integration settings; `token` only travels when the user saves a new key
     const keep = async (patch, token) => {
-      const next = { list: listName.trim() || "Feriados", opts: op, ...patch };
+      const next = { list: listName.trim() || "🏖Holidays", opts: op, ...patch };
       try {
         store.data.ticktick = await api("PUT", "/api/ticktick", { list: next.list, opts: next.opts, token: token || "" });
         this.setState({ error: "", ...(token ? { apiKey: "" } : {}) });
@@ -45,8 +45,8 @@ class Component extends DCLogic {
       const past = all.length - picked.length;
       log.push({ text: "› " + y + " · " + all.length + " datas" + (past ? " · " + past + " decorridas ignoradas" : "") + " → " + picked.length + " tarefas", ink: "#B7C9A8" });
       picked.forEach(h => {
-        log.push({ text: "   " + formatDay(h.s, gen.fmt) + (h.e ? "–" + formatDay(h.e, gen.fmt) : "") + " · " + h.name, ink: "#C9C4B6" });
-        tasks.push({ key: h.id + ":" + iso(h.s), title: (h.cat === "FOLGA" ? "Folga: " : "Feriado: ") + h.name, start: iso(h.s), end: iso(h.e || h.s) });
+        log.push({ text: "   " + formatDay(h.s, gen.fmt) + (h.e ? "–" + formatDay(h.e, gen.fmt) : "") + " · " + h.name + (weekendOnly(h) ? " · fim de semana (baixa)" : ""), ink: "#C9C4B6" });
+        tasks.push({ key: h.id + ":" + iso(h.s), title: "[" + h.cat + "-" + y + "] - " + h.name, start: iso(h.s), end: iso(h.e || h.s) });
       });
     });
     const total = tasks.length;

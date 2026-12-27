@@ -15,6 +15,12 @@ export function easter(y) {
   return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
 }
 
+// Whether a suspension only covers Saturday and Sunday.
+export function weekendOnly({ s, e }) {
+  for (let d = s; d <= (e || s); d = addDays(d, 1)) if (d.getDay() % 6 !== 0) return false;
+  return true;
+}
+
 // Everything that interrupts year y: {id, name, sub, s, e, kind, cat}; e is null for single days.
 export function suspensions({ holidays, rules }, y) {
   const list = holidays.filter(h => h.on && (!h.y || h.y === y) && new Date(y, h.m - 1, h.d).getMonth() === h.m - 1)
@@ -22,5 +28,6 @@ export function suspensions({ holidays, rules }, y) {
   const E = easter(y);
   if (rules.carn) list.push({ id: "carnaval", name: "Carnaval", s: addDays(E, -51), e: addDays(E, -46), kind: "MÓVEL", cat: "FERIADO" });
   if (rules.santa) list.push({ id: "santa", name: "Semana Santa", sub: "Sexta-feira da Paixão", s: addDays(E, -2), e: null, kind: "MÓVEL", cat: "FERIADO" });
+  if (rules.corpus) list.push({ id: "corpus", name: "Corpus Christi", s: addDays(E, 60), e: null, kind: "MÓVEL", cat: "FERIADO" });
   return list.sort((a, b) => a.s - b.s);
 }

@@ -21,7 +21,7 @@ func call(h http.Handler, method, path, body string) *httptest.ResponseRecorder 
 }
 
 func TestPages(t *testing.T) {
-	h := Handler("1.2.3", &store.Memory{})
+	h := Handler(t.Context(), "1.2.3", &store.Memory{})
 	for path, code := range map[string]int{"/healthz": 200, "/": 200, "/lua": 200, "/cadastros": 200, "/ajustes": 200,
 		"/sobre": 200, "/favicon.svg": 200, "/static/runtime.js": 200, "/nope": 404} {
 		if rec := call(h, "GET", path, ""); rec.Code != code {
@@ -31,7 +31,7 @@ func TestPages(t *testing.T) {
 }
 
 func TestData(t *testing.T) {
-	h := Handler("1.2.3", &store.Memory{})
+	h := Handler(t.Context(), "1.2.3", &store.Memory{})
 	first := call(h, "GET", "/api/data", "")
 	var d Data
 	if err := json.Unmarshal(first.Body.Bytes(), &d); err != nil || len(d.Holidays) != 9 || !strings.Contains(first.Body.String(), "1.2.3") {
