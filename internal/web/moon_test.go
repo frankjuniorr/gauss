@@ -10,7 +10,7 @@ import (
 )
 
 func TestMoonImage(t *testing.T) {
-	rec := call(Handler("1.2.3", &store.Memory{}), "GET", "/lua.svg", "")
+	rec := call(Handler(t.Context(), "1.2.3", &store.Memory{}), "GET", "/lua.svg", "")
 	if rec.Code != 200 || rec.Header().Get("Content-Type") != "image/svg+xml" {
 		t.Fatalf("%d %s", rec.Code, rec.Header())
 	}

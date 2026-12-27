@@ -5,6 +5,7 @@ import (
 	"context"
 	"embed"
 	"encoding/json"
+	"errors"
 	"io/fs"
 	"log/slog"
 	"mime"
@@ -32,7 +33,9 @@ type integration struct {
 	List     string            `json:"list"`
 	Options  options           `json:"opts"`
 	SyncedAt *time.Time        `json:"syncedAt"`
-	Sent     map[string]string `json:"sent"` // task key -> TickTick id, so a new sync does not duplicate
+	Sent     map[string]string `json:"sent"`  // task key -> TickTick id, so a new sync does not duplicate
+	Reset    bool              `json:"reset"` // the list was emptied once, before the first automatic registration
+	Years    map[int]bool      `json:"years"` // years already registered automatically
 }
 
 func (i integration) public() map[string]any {
@@ -52,14 +55,20 @@ func (s *server) data(ctx context.Context) (Data, error) {
 	if err == nil && !found {
 		d = seed()
 	}
+	if d.Rules.Corpus == nil {
+		d.Rules.Corpus = on()
+	}
 	return d, err
 }
 
 func (s *server) integration(ctx context.Context) (integration, error) {
-	i := integration{List: "Feriados", Options: options{Skip: true, AllDay: true}}
+	i := integration{List: "🏖Holidays", Options: options{Skip: true, AllDay: true}}
 	_, err := s.store.Get(ctx, "ticktick", &i)
 	if i.Sent == nil {
 		i.Sent = map[string]string{}
+	}
+	if i.Years == nil {
+		i.Years = map[int]bool{}
 	}
 	return i, err
 }
@@ -195,31 +204,15 @@ func (s *server) sync(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "salve a chave antes de sincronizar", http.StatusConflict)
 		return
 	}
-	client := ticktick.Client{BaseURL: s.ticktick, Token: i.Token}
-	created, skipped, project := 0, 0, ""
-	for _, task := range in.Tasks {
-		if _, done := i.Sent[task.Key]; done {
-			skipped++
-			continue
-		}
-		if project == "" {
-			if project, err = client.ProjectID(r.Context(), i.List); err != nil {
-				http.Error(w, err.Error(), http.StatusBadGateway)
-				return
-			}
-		}
-		id, err := client.Create(r.Context(), project, task, i.Options.AllDay, i.Options.Remind)
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusBadGateway)
-			return
-		}
-		created++
-		i.Sent[task.Key] = id
-		// saved after each task: a failure half way does not duplicate on the next try
-		if err := s.store.Put(context.WithoutCancel(r.Context()), "ticktick", i); err != nil {
-			internal(w, err)
-			return
-		}
+	created, skipped, err := s.send(r.Context(), &i, in.Tasks)
+	var failed ticktickError
+	if errors.As(err, &failed) {
+		http.Error(w, err.Error(), http.StatusBadGateway)
+		return
+	}
+	if err != nil {
+		internal(w, err)
+		return
 	}
 	now := time.Now()
 	i.SyncedAt = &now
@@ -230,9 +223,43 @@ func (s *server) sync(w http.ResponseWriter, r *http.Request) {
 	reply(w, map[string]any{"created": created, "skipped": skipped, "ticktick": i.public()})
 }
 
-// Handler returns the routes of the app; version is shown on the About page.
-func Handler(version string, st store.Store) http.Handler {
-	return routes(&server{version: version, store: st})
+// ticktickError is a failure of TickTick itself, whose message can be shown to the user.
+type ticktickError struct{ error }
+
+// send creates the tasks that were not sent before. The caller holds s.mu.
+func (s *server) send(ctx context.Context, i *integration, tasks []ticktick.Task) (created, skipped int, err error) {
+	client := ticktick.Client{BaseURL: s.ticktick, Token: i.Token}
+	project := ""
+	for _, task := range tasks {
+		if _, done := i.Sent[task.Key]; done {
+			skipped++
+			continue
+		}
+		if project == "" {
+			if project, err = client.ProjectID(ctx, i.List); err != nil {
+				return created, skipped, ticktickError{err}
+			}
+		}
+		id, err := client.Create(ctx, project, task, i.Options.AllDay, i.Options.Remind)
+		if err != nil {
+			return created, skipped, ticktickError{err}
+		}
+		created++
+		i.Sent[task.Key] = id
+		// saved after each task: a failure half way does not duplicate on the next try
+		if err := s.store.Put(context.WithoutCancel(ctx), "ticktick", *i); err != nil {
+			return created, skipped, err
+		}
+	}
+	return created, skipped, nil
+}
+
+// Handler returns the routes of the app and starts the yearly registration, which stops with ctx;
+// version is shown on the About page.
+func Handler(ctx context.Context, version string, st store.Store) http.Handler {
+	s := &server{version: version, store: st}
+	go s.schedule(ctx)
+	return routes(s)
 }
 
 func routes(s *server) http.Handler {

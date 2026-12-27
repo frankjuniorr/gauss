@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { easter, iso, suspensions } from "./static/calendar.js";
+import { easter, iso, suspensions, weekendOnly } from "./static/calendar.js";
 import { nearest } from "./static/place.js";
 
 test("Easter", () => {
@@ -24,4 +24,11 @@ test("city of a position", () => {
   assert.equal(nearest(cities, -15.79, -47.88), "Brasília-DF");
   assert.equal(nearest(cities, -23.55, -46.63), "São Paulo-SP");
   assert.equal(nearest(cities, 38.72, -9.14), null);
+});
+
+test("Corpus Christi and weekend dates", () => {
+  const [corpus] = suspensions({ holidays: [], rules: { corpus: true } }, 2027);
+  assert.equal(iso(corpus.s), "2027-05-27");
+  assert.equal(weekendOnly({ s: new Date(2027, 11, 25), e: null }), true);
+  assert.equal(weekendOnly({ s: new Date(2027, 1, 6), e: new Date(2027, 1, 10) }), false);
 });

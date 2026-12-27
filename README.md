@@ -16,6 +16,16 @@ to 4099), a lunar calendar with a sky map, and export to TickTick. The interface
 **Usar minha localização** names the position with the nearest Brazilian municipality from a list shipped with
 the app (`static/cities.json`), so coordinates are not sent to any service.
 
+## TickTick
+
+With a token saved, GAUSS owns the destination list (default `🏖Holidays`, created when missing):
+
+- **Once**, it deletes every open task of that list and registers the holidays of 2027.
+- **From 15 July on, each year**, it registers the holidays of the next year and deletes nothing. It checks at
+  start and every hour, so a restart or an outage on the day only delays it.
+
+Tasks are named `[FERIADO-2027] - name`, with high priority, or low when the holiday only covers a weekend.
+
 A new database starts with the Brazilian national holidays; local ones are registered in the app. There is no login:
 run it only on a private network.
 

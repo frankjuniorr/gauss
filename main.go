@@ -37,7 +37,7 @@ func main() {
 	} else {
 		slog.Warn("DATABASE_URL not set: nothing is kept after a restart")
 	}
-	srv := &http.Server{Addr: addr, Handler: web.Handler(version, st), ReadHeaderTimeout: 5 * time.Second}
+	srv := &http.Server{Addr: addr, Handler: web.Handler(ctx, version, st), ReadHeaderTimeout: 5 * time.Second}
 
 	go func() {
 		<-ctx.Done()

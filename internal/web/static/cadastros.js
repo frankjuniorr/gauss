@@ -53,8 +53,8 @@ class Component extends DCLogic {
     return {
       fixed, ones: oneRows, noOnes: oneRows.length === 0,
       fixedActive: fixedL.filter(f => f.on).length, oneCount: ones.length,
-      dynCount: (rules.carn ? 1 : 0) + (rules.santa ? 1 : 0),
-      totalCount: fixedL.length + ones.length + 2,
+      dynCount: (rules.carn ? 1 : 0) + (rules.santa ? 1 : 0) + (rules.corpus ? 1 : 0),
+      totalCount: fixedL.length + ones.length + 3,
       nextId: p2(fixedL.length + ones.length + 1),
       isFixed: rec === "fixo", isOne: rec !== "fixo", isHol: cat === "FERIADO", isOff: cat === "FOLGA",
       recFixedBg, recFixedInk, recOneBg, recOneInk, catHolBg, catHolInk, catOffBg, catOffInk,
@@ -67,6 +67,7 @@ class Component extends DCLogic {
       rules: [
         { name: "Carnaval", rule: "Páscoa − 51 → − 46 · sexta a quarta", on: rules.carn, ...track(rules.carn), toggle: tog("carn") },
         { name: "Semana Santa", rule: "Páscoa − 2 · Sexta-feira da Paixão", on: rules.santa, ...track(rules.santa), toggle: tog("santa") },
+        { name: "Corpus Christi", rule: "Páscoa + 60 · quinta-feira", on: rules.corpus, ...track(rules.corpus), toggle: tog("corpus") },
         { name: "Pontes", rule: "terça → segunda · quinta → sexta", on: rules.ponte, ...track(rules.ponte), toggle: tog("ponte") }
       ]
     };

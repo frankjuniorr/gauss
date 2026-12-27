@@ -1,4 +1,4 @@
-// Package ticktick creates tasks through the TickTick Open API with a personal API token.
+// Package ticktick creates and deletes tasks through the TickTick Open API with a personal API token.
 package ticktick
 
 import (
@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 	_ "time/tzdata" // the image may not ship the time zone database
@@ -17,6 +18,9 @@ import (
 const (
 	zone   = "America/Sao_Paulo"
 	layout = "2006-01-02T15:04:05-0700"
+
+	priorityLow  = 1
+	priorityHigh = 5
 )
 
 // Client talks to the API; BaseURL is only changed by tests.
@@ -72,6 +76,11 @@ func (c Client) call(ctx context.Context, method, path string, body, out any) er
 	return json.NewDecoder(res.Body).Decode(out)
 }
 
+// plain ignores spaces and the emoji variation selector, which are easy to type differently.
+func plain(name string) string {
+	return strings.NewReplacer(" ", "", "\ufe0f", "").Replace(name)
+}
+
 // ProjectID returns the id of the list with that name, creating it when there is none.
 func (c Client) ProjectID(ctx context.Context, name string) (string, error) {
 	type project struct {
@@ -83,7 +92,7 @@ func (c Client) ProjectID(ctx context.Context, name string) (string, error) {
 		return "", err
 	}
 	for _, p := range projects {
-		if strings.EqualFold(p.Name, name) {
+		if strings.EqualFold(plain(p.Name), plain(name)) {
 			return p.ID, nil
 		}
 	}
@@ -93,6 +102,25 @@ func (c Client) ProjectID(ctx context.Context, name string) (string, error) {
 		err = errors.New("o TickTick não devolveu a lista criada")
 	}
 	return created.ID, err
+}
+
+// Clear deletes every open task of the list; completed ones are not returned by the API and stay.
+func (c Client) Clear(ctx context.Context, projectID string) error {
+	var data struct {
+		Tasks []struct {
+			ID string `json:"id"`
+		} `json:"tasks"`
+	}
+	path := "/open/v1/project/" + url.PathEscape(projectID)
+	if err := c.call(ctx, http.MethodGet, path+"/data", nil, &data); err != nil {
+		return err
+	}
+	for _, t := range data.Tasks {
+		if err := c.call(ctx, http.MethodDelete, path+"/task/"+url.PathEscape(t.ID), nil, nil); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // Create adds the task to the list and returns its id.
@@ -109,13 +137,21 @@ func (c Client) Create(ctx context.Context, projectID string, t Task, allDay, re
 	if err != nil {
 		return "", err
 	}
+	// low for what only covers a weekend, high for anything that takes a working day
+	priority := priorityLow
+	for d := start; !d.After(end); d = d.AddDate(0, 0, 1) {
+		if d.Weekday() != time.Saturday && d.Weekday() != time.Sunday {
+			priority = priorityHigh
+			break
+		}
+	}
 	if !allDay {
 		start, end = start.Add(9*time.Hour), end.Add(10*time.Hour)
 	} else if end.After(start) {
 		end = end.AddDate(0, 0, 1) // the end of an all-day range is exclusive
 	}
 	body := map[string]any{"title": t.Title, "projectId": projectID, "isAllDay": allDay, "timeZone": zone,
-		"startDate": start.Format(layout), "dueDate": end.Format(layout)}
+		"startDate": start.Format(layout), "dueDate": end.Format(layout), "priority": priority}
 	if remind {
 		trigger := "TRIGGER:-P1DT0H0M0S" // a day before
 		if allDay {

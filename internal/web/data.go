@@ -19,9 +19,10 @@ type Holiday struct {
 
 // Rules turns the movable dates and the bridge hints on and off.
 type Rules struct {
-	Carnival bool `json:"carn"`
-	HolyWeek bool `json:"santa"`
-	Bridges  bool `json:"ponte"`
+	Carnival bool  `json:"carn"`
+	HolyWeek bool  `json:"santa"`
+	Bridges  bool  `json:"ponte"`
+	Corpus   *bool `json:"corpus"` // Corpus Christi; nil in data saved before it existed, which means on
 }
 
 // Prefs are the general settings.
@@ -48,6 +49,8 @@ type Data struct {
 	Place    *Place    `json:"place"`
 }
 
+func on() *bool { v := true; return &v }
+
 // seed is the first state: only the national holidays, the rest is registered in the app.
 func seed() Data {
 	national := []struct {
@@ -56,7 +59,7 @@ func seed() Data {
 	}{{"Ano Novo", 1, 1}, {"Tiradentes", 21, 4}, {"Dia do Trabalhador", 1, 5}, {"Independência do Brasil", 7, 9},
 		{"Nossa Senhora Aparecida", 12, 10}, {"Finados", 2, 11}, {"Proclamação da República", 15, 11},
 		{"Consciência Negra", 20, 11}, {"Natal", 25, 12}}
-	d := Data{Rules: Rules{true, true, true}, Prefs: Prefs{"two", "seg", "dot", "sim"}}
+	d := Data{Rules: Rules{Carnival: true, HolyWeek: true, Bridges: true, Corpus: on()}, Prefs: Prefs{"two", "seg", "dot", "sim"}}
 	for i, h := range national {
 		d.Holidays = append(d.Holidays, Holiday{ID: "f" + string(rune('a'+i)), Name: h.name, Day: h.day, Month: h.mon,
 			Cat: "FERIADO", On: true})
