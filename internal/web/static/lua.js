@@ -1,4 +1,5 @@
 import { DCLogic, change, mount, store } from "./runtime.js";
+import { placeName } from "./place.js";
 import { WD, addDays, easter, formatDay, p2, suspensions } from "./calendar.js";
 
 class Component extends DCLogic {
@@ -128,9 +129,11 @@ class Component extends DCLogic {
         if (!navigator.geolocation) { this.setState({ locMsg: "Este navegador não informa a localização." }); return; }
         this.setState({ locMsg: "Buscando sua posição…" });
         navigator.geolocation.getCurrentPosition(
-          pos => {
+          async pos => {
+            const { latitude: lat, longitude: lon } = pos.coords;
+            const name = await placeName(lat, lon);
             this.state.locMsg = "";
-            change({ place: { name: "Sua localização", lat: pos.coords.latitude, lon: pos.coords.longitude, tz: null } });
+            change({ place: { name, lat, lon, tz: null } });
           },
           () => this.setState({ locMsg: "Localização indisponível — mantendo " + place.name + "." })
         );

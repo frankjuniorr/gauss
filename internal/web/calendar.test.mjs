@@ -1,7 +1,9 @@
 // node --test internal/web/calendar.test.mjs
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import { easter, iso, suspensions } from "./static/calendar.js";
+import { nearest } from "./static/place.js";
 
 test("Easter", () => {
   for (const [y, want] of [[1900, "1900-04-15"], [2026, "2026-04-05"], [2027, "2027-03-28"], [2038, "2038-04-25"]])
@@ -15,4 +17,11 @@ test("movable dates and registered ones", () => {
   assert.deepEqual(list.map(h => [h.name, iso(h.s), h.e && iso(h.e)]), [["Carnaval", "2027-02-05", "2027-02-10"],
     ["Semana Santa", "2027-03-26", null], ["Uma vez", "2027-05-03", null]]);
   assert.equal(suspensions({ holidays, rules: {} }, 2028).length, 0);
+});
+
+test("city of a position", () => {
+  const cities = JSON.parse(readFileSync(new URL("./static/cities.json", import.meta.url)));
+  assert.equal(nearest(cities, -15.79, -47.88), "Brasília-DF");
+  assert.equal(nearest(cities, -23.55, -46.63), "São Paulo-SP");
+  assert.equal(nearest(cities, 38.72, -9.14), null);
 });
