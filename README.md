@@ -13,6 +13,9 @@ to 4099), a lunar calendar with a sky map, and export to TickTick. The interface
 - `internal/ticktick/` — TickTick Open API. The personal token is stored in the database and never sent back to the
   browser.
 
+**Usar minha localização** names the position with the nearest Brazilian municipality from a list shipped with
+the app (`static/cities.json`), so coordinates are not sent to any service.
+
 A new database starts with the Brazilian national holidays; local ones are registered in the app. There is no login:
 run it only on a private network.
 
