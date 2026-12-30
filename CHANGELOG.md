@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 - 2026-12-30
+
+### Features
+
+- serve the moon of the day as data (/api/lua) (#7) (47d7748)
+
 ## 0.2.0 - 2026-12-27
 
 ### Features
