@@ -280,6 +280,7 @@ func routes(s *server) http.Handler {
 	}
 	mux.HandleFunc("GET /favicon.svg", page("favicon.svg"))
 	mux.HandleFunc("GET /lua.svg", s.getMoon)
+	mux.HandleFunc("GET /api/lua", s.getMoonData)
 	assets := http.StripPrefix("/static/", http.FileServerFS(static))
 	mux.HandleFunc("GET /static/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-cache") // a new release is picked up at once

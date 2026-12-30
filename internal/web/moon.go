@@ -1,6 +1,7 @@
 package web
 
 import (
+	"encoding/json"
 	"fmt"
 	"math"
 	"net/http"
@@ -8,6 +9,7 @@ import (
 )
 
 // The drawing of the moon of the day, the same of the lunar screen (lua.html and lua.js): keep them in step.
+// Other apps read it from here (/lua.svg and /api/lua), so that none of them repeats the arithmetic.
 // It is served as a file so that other apps of the house can show it.
 
 const (
@@ -63,6 +65,86 @@ func moonSVG(f float64, southern bool) string {
 </g>
 </svg>
 `, mirror, moonPath(f, 150, 150, 104), 150+126*math.Cos(angle), 150+126*math.Sin(angle))
+}
+
+// moonInfo is the moon of a moment as data, for the other apps of the house.
+type moonInfo struct {
+	Name     string  `json:"fase"`
+	Icon     string  `json:"icone"`
+	Lit      int     `json:"iluminacao"`
+	Age      float64 `json:"idade"`
+	DaysFull int     `json:"dias_cheia"`
+	DaysNew  int     `json:"dias_nova"`
+	Waxing   bool    `json:"crescendo"`
+}
+
+// moonDaysUntil counts the days, from the day of now, to when the moon passes by the point q of the cycle.
+func moonDaysUntil(now time.Time, q float64) int {
+	y, m, d := now.Date()
+	midnight := time.Date(y, m, d, 0, 0, 0, 0, now.Location())
+	for k := range 40 {
+		a := moonFraction(midnight.AddDate(0, 0, k))
+		if math.Mod(q-a+1, 1) < math.Mod(moonFraction(midnight.AddDate(0, 0, k+1))-a+1, 1) {
+			return k
+		}
+	}
+	return -1
+}
+
+// moonAt names the phase; the icons are drawn as seen from below the equator, or mirrored above it.
+func moonAt(now time.Time, southern bool) moonInfo {
+	f := moonFraction(now)
+	const near = 0.0339
+	phases := []string{"Lua nova", "Lua crescente", "Quarto crescente", "Crescente gibosa", "Lua cheia", "Minguante gibosa", "Quarto minguante", "Lua minguante"}
+	var i int
+	switch {
+	case f < near || f > 1-near:
+		i = 0
+	case math.Abs(f-0.5) < near:
+		i = 4
+	case math.Abs(f-0.25) < near:
+		i = 2
+	case math.Abs(f-0.75) < near:
+		i = 6
+	case f < 0.25:
+		i = 1
+	case f < 0.5:
+		i = 3
+	case f < 0.75:
+		i = 5
+	default:
+		i = 7
+	}
+	icons := []string{"🌑", "🌘", "🌗", "🌖", "🌕", "🌔", "🌓", "🌒"}
+	if !southern {
+		icons = []string{"🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"}
+	}
+	return moonInfo{
+		Name: phases[i], Icon: icons[i], Waxing: f < 0.5,
+		Lit:      int(math.Round((1 - math.Cos(2*math.Pi*f)) / 2 * 100)),
+		Age:      math.Round(f*moonCycle*10) / 10,
+		DaysFull: moonDaysUntil(now, 0.5),
+		DaysNew:  moonDaysUntil(now, 0),
+	}
+}
+
+// getMoonData answers the moon of now; the days are counted in the time zone of the registered place.
+func (s *server) getMoonData(w http.ResponseWriter, r *http.Request) {
+	d, err := s.data(r.Context())
+	if err != nil {
+		internal(w, err)
+		return
+	}
+	southern, offset := true, -3.0 // the house's default, as in getMoon
+	if d.Place != nil {
+		southern = d.Place.Lat < 0
+		if d.Place.TZ != nil {
+			offset = *d.Place.TZ
+		}
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-cache")
+	_ = json.NewEncoder(w).Encode(moonAt(time.Now().In(time.FixedZone("", int(offset*3600))), southern))
 }
 
 // getMoon serves the moon of now, as seen from the registered place (the house's default is south).
